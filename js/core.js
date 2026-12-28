@@ -94,6 +94,14 @@
       if (!s.venueSearch.city) s.venueSearch.city = d.venueSearch.city;
       s.seedRev = 2;
     }
+    // Rev 3: add the three newly researched venues, only if they are not already present (never touches your own venues).
+    if (s.seedRev < 3) {
+      ['vn_luxury', 'vn_hgferguson', 'vn_infinite'].forEach((id) => {
+        const v = d.venues.find((x) => x.id === id);
+        if (v && !s.venues.some((x) => x.id === id)) s.venues.push(v);
+      });
+      s.seedRev = 3;
+    }
     s.version = 1;
     return s;
   };

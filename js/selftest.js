@@ -261,7 +261,20 @@
 
   await run('venue scoring', async () => {
     await reset();
-    eq('two researched venues preloaded', App.state.venues.length, 2);
+    eq('five researched venues preloaded', App.state.venues.length, 5);
+    const lx = App.state.venues.find((v) => /Luxury Events/.test(v.name)), hg = App.state.venues.find((v) => /HG Events/.test(v.name)), io = App.state.venues.find((v) => /Infinite/.test(v.name));
+    ok('Luxury Events: no outside alcohol, 85 capacity fails requirements', C.venueScore(lx).fails.includes('BYOB permitted') && C.venueScore(lx).fails.includes('Capacity of 90+'), C.venueScore(lx).fails.join(','));
+    ok('Infinite Occasions: no BYOB, deposit counted as cost', C.venueScore(io).fails.includes('BYOB permitted') && C.venueScore(io).tot.total === 250, JSON.stringify(C.venueScore(io).tot));
+    eq('HG Events Ferguson package is $2,500', C.venueScore(hg).tot.total, 2500);
+    ok('HG Events keeps unpublished facts unknown', hg.capacity === null && hg.byob === 'unknown' && hg.available === 'unknown');
+    // migration: a saved rev-2 planner (two venues) gets the three new venues without losing anything
+    const old = App.defaults(); old.seedRev = 2; old.venues = old.venues.filter((v) => v.id === 'vn_grandloft' || v.id === 'vn_showroom'); old.venues[0].notes = 'my own note';
+    localStorage.setItem(App.STORAGE_KEY, JSON.stringify(old));
+    const mig3 = App.load();
+    eq('rev-2 data gains the 3 new venues', mig3.venues.length, 5);
+    eq('existing venue edits are preserved', mig3.venues[0].notes, 'my own note');
+    const again = App.migrate(JSON.parse(JSON.stringify(mig3))); eq('migration does not duplicate venues', again.venues.length, 5);
+    App.save();
     const gl = App.state.venues.find((v) => /Grand Loft/.test(v.name)), sr = App.state.venues.find((v) => /Showroom/.test(v.name));
     eq('Grand Loft rental is $775', gl.rental, 775);
     eq('Grand Loft total cost excludes unknown deposit', C.venueScore(gl).tot.total, 775);

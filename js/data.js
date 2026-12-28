@@ -151,7 +151,7 @@
         ['MC or event host', 'Outstanding', '', '2027-01-15', '']
       ].map(([item, status, owner, deadline, notes]) => ({ id: u('r'), item, status, owner, deadline, cost: null, notes })),
 
-      seedRev: 2,
+      seedRev: 3,
       venueSearch: { city: 'St. Louis, MO' },
       // Verified from each venue's own website on 2026-12-28. Anything not published is left Unknown/blank.
       venues: [
@@ -175,6 +175,39 @@
           byob: 'unknown', catering: 'unknown', kitchen: 'unknown', fridge: 'unknown', parking: 'unknown', accessible: 'unknown',
           restrictions: '', alcoholReq: 'Not published.',
           notes: 'The website publishes no prices, capacity or policies. Packages listed: Basic Room (venue, tables and chairs), Silver (two rooms, upgraded chairs and linens, choice of centerpieces), Gold (all rooms, enhanced d\u00e9cor), Platinum and Custom. Offers in-house d\u00e9cor, event planning and catering. Source: theshowroomeventcenter.com, checked 2026-12-28. To ask: price for the Basic Room Package on Fri Jan 29, 2027, 6 to 11 PM; capacity (need about 90 to 100); table shapes and sizes; BYOB; outside food; deposit; setup access at 6 PM.'
+        },
+        {
+          id: 'vn_luxury', name: 'Luxury Events Venue (Laclede\u2019s Landing)', status: 'Researching',
+          address: '810 Lumiere Place Blvd, St. Louis, MO 63102', website: 'https://luxuryeventsvenue.com/',
+          contact: '(314) 904-0372, luxury.events.cateringllc@gmail.com (as listed on the contact page; the page shows a leading "www." you should confirm)',
+          rental: null, deposit: null, depositRefundable: 'yes', cleaning: null, securityFee: null, otherFees: null,
+          capacity: 85, available: 'unknown', accessWindow: 'unknown', roundTables: 'unknown', tableCount: null, tableDiameter: null, chairs: 'unknown',
+          byob: 'no', catering: 'yes', kitchen: 'unknown', fridge: 'unknown', parking: 'yes', accessible: 'unknown',
+          restrictions: 'Packages are subject to tax. A refundable security deposit applies to all bookings. Outside event planners and decorators are allowed. In-house decor packages are optional.',
+          alcoholReq: 'Outside alcohol is NOT permitted. The venue has a fully stocked bar and professional bartenders, and guests who want alcohol must use the venue\u2019s bar options, priced in the proposal.',
+          notes: 'Does not allow BYOB, so it fails that requirement unless you accept paying for the venue bar. Capacity is 85, below the 90 target but above the 74 expected. Outside catering is allowed. Parking is metered street parking on Lumiere Place Blvd or paid lots (801 N. 1st St and 699 N. 2nd St, $7 and up). Prices are not on the website; it says to submit an inquiry form for a custom proposal within 24 hours, with separate general-event, wedding and baby-shower package price pages. Source: luxuryeventsvenue.com (about, FAQ, packages and contact pages), checked 2026-12-28. To ask: price of the General Event package for Fri Jan 29, 2027, 6 to 11 PM; security deposit amount; round tables and linen size; whether any exception exists for guest-brought alcohol.'
+        },
+        {
+          id: 'vn_hgferguson', name: 'HG Events, Ferguson', status: 'Researching',
+          address: '119 S Florissant Road, Ferguson, MO 63135', website: 'https://www.hgevents.co/ferguson',
+          contact: '314-333-1536 or 314-943-2109, info@hgeventsstl.com (contact form at hgevents.co/contact)',
+          rental: 2500, deposit: null, depositRefundable: 'unknown', cleaning: null, securityFee: null, otherFees: null,
+          capacity: null, available: 'unknown', accessWindow: 'unknown', roundTables: 'yes', tableCount: null, tableDiameter: 60, chairs: 'yes',
+          byob: 'unknown', catering: 'unknown', kitchen: 'unknown', fridge: 'unknown', parking: 'unknown', accessible: 'unknown',
+          restrictions: 'All events must conclude by 11:00 PM, which includes cleaning and removing props or decor. Decor is not included but is available through the in-house decor team.',
+          alcoholReq: 'Not published.',
+          notes: 'The $2,500 package includes catering by HG Events (the page says "all meals are catered by HG Events"), so this price replaces the food budget as well as the venue. Package: 4-hour venue rental plus 1 hour for setup (5 hours, which would fit 6:00 to 11:00 PM), tables and chairs, black or white linen, house sound system and security. Extra hours are $250. Tables are 60 in round and seat 10. The page says catering packages are "priced per person" but lists a flat $2,500, so confirm what the number covers and whether the 18% gratuity mentioned for receptions applies. Capacity is not published. Source: hgevents.co/ferguson and /contact, checked 2026-12-28. To ask: capacity; whether the $2,500 is per person or flat; whether family-prepared food and BYOB are allowed; availability Fri Jan 29, 2027; deposit.'
+        },
+        {
+          id: 'vn_infinite', name: 'Infinite Occasions Banquet and Conference Center (Camden Room)', status: 'Researching',
+          address: '3515 N Lindbergh Blvd, Saint Louis, MO 63074', website: 'https://www.infiniteocc.com/',
+          contact: '(314) 395-1407. Office hours Tue\u2013Thu 10:00 AM\u20134:00 PM (Mon, Fri, Sat, Sun listed as closed). Inquiry form on the website.',
+          rental: null, deposit: 250, depositRefundable: 'no', cleaning: null, securityFee: null, otherFees: null,
+          capacity: 90, available: 'unknown', accessWindow: 'unknown', roundTables: 'unknown', tableCount: null, tableDiameter: null, chairs: 'unknown',
+          byob: 'no', catering: 'yes', kitchen: 'yes', fridge: 'unknown', parking: 'yes', accessible: 'unknown',
+          restrictions: 'Outside food is allowed in the Camden Room only. The Grand Ballroom allows only outside cakes, desserts and treats. Final payments are due within two weeks of the event. Security is required for guests aged 13 to 21.',
+          alcoholReq: 'Outside alcohol is NOT allowed. The venue provides bartending services on request.',
+          notes: 'Details above are for the Camden Room (capacity 90). The Grand Ballroom holds 200. The $250 deposit is described as non-refundable and is counted in the total. The site says its 2023 packages are being updated and to contact sales, so no rental price is published. Rooms come with a full kitchen and onsite parking plus a back lot. Does not allow BYOB. Source: infiniteocc.com (home, gallery FAQs and reserve pages), checked 2026-12-28. To ask: Camden Room rental price for Fri Jan 29, 2027, 6 to 11 PM; whether the deposit is separate from the rental; round tables and linen size; whether any exception exists for guest-brought alcohol.'
         }
       ],
 
