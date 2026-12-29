@@ -116,6 +116,14 @@
       if (v && !s.vendors.some((x) => x.id === 'v_dtfprint')) s.vendors.push(v);
       s.seedRev = 5;
     }
+    // Rev 6: Luxury Events Platinum package details. Only replaces the entry if you have not edited it yourself.
+    if (s.seedRev < 6) {
+      const cur = s.venues.find((x) => x.id === 'vn_luxury'), fresh = d.venues.find((x) => x.id === 'vn_luxury');
+      if (cur && fresh && cur.rental === null && String(cur.notes).startsWith('Does not allow BYOB')) {
+        ['contact', 'rental', 'depositRefundable', 'capacity', 'roundTables', 'chairs', 'restrictions', 'alcoholReq', 'notes'].forEach((k) => { cur[k] = fresh[k]; });
+      }
+      s.seedRev = 6;
+    }
     s.version = 1;
     return s;
   };

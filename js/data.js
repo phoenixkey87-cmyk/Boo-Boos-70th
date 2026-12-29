@@ -156,7 +156,7 @@
         ['MC or event host', 'Outstanding', '', '2027-01-15', '']
       ].map(([item, status, owner, deadline, notes]) => ({ id: u('r'), item, status, owner, deadline, cost: null, notes })),
 
-      seedRev: 5,
+      seedRev: 6,
       venueSearch: { city: 'St. Louis, MO' },
       // Verified from each venue's own website on 2026-12-28. Anything not published is left Unknown/blank.
       venues: [
@@ -184,13 +184,13 @@
         {
           id: 'vn_luxury', name: 'Luxury Events Venue (Laclede\u2019s Landing)', status: 'Researching',
           address: '810 Lumiere Place Blvd, St. Louis, MO 63102', website: 'https://luxuryeventsvenue.com/',
-          contact: '(314) 904-0372, luxury.events.cateringllc@gmail.com (as listed on the contact page; the page shows a leading "www." you should confirm)',
-          rental: null, deposit: null, depositRefundable: 'yes', cleaning: null, securityFee: null, otherFees: null,
-          capacity: 85, available: 'unknown', accessWindow: 'unknown', roundTables: 'unknown', tableCount: null, tableDiameter: null, chairs: 'unknown',
+          contact: '(314) 904-0372, luxury.events.cateringllc@gmail.com',
+          rental: 1150, deposit: null, depositRefundable: 'yes', cleaning: null, securityFee: null, otherFees: null,
+          capacity: 80, available: 'unknown', accessWindow: 'unknown', roundTables: 'yes', tableCount: null, tableDiameter: null, chairs: 'yes',
           byob: 'no', catering: 'yes', kitchen: 'unknown', fridge: 'unknown', parking: 'yes', accessible: 'unknown',
-          restrictions: 'Packages are subject to tax. A refundable security deposit applies to all bookings. Outside event planners and decorators are allowed. In-house decor packages are optional.',
-          alcoholReq: 'Outside alcohol is NOT permitted. The venue has a fully stocked bar and professional bartenders, and guests who want alcohol must use the venue\u2019s bar options, priced in the proposal.',
-          notes: 'Does not allow BYOB, so it fails that requirement unless you accept paying for the venue bar. Capacity is 85, below the 90 target but above the 74 expected. Outside catering is allowed. Parking is metered street parking on Lumiere Place Blvd or paid lots (801 N. 1st St and 699 N. 2nd St, $7 and up). Prices are not on the website; it says to submit an inquiry form for a custom proposal within 24 hours, with separate general-event, wedding and baby-shower package price pages. Source: luxuryeventsvenue.com (about, FAQ, packages and contact pages), checked 2026-12-28. To ask: price of the General Event package for Fri Jan 29, 2027, 6 to 11 PM; security deposit amount; round tables and linen size; whether any exception exists for guest-brought alcohol.'
+          restrictions: 'Packages are subject to tax. A refundable security deposit applies to all bookings (amount not stated). Outside event planners and decorators are allowed. Payment processing fees may apply. The invoice does not state the event date or the rental start and end times.',
+          alcoholReq: 'Outside alcohol is NOT permitted. The Platinum package includes a cash bar and a bartender, so guests buy their own drinks. Other bar options are priced in the venue proposal.',
+          notes: 'Invoice price for the Platinum Package is $1,150 (6-hour venue rental). It seats up to 80 (the website lists a venue capacity of 85), which fits 74 guests but not the 90 target. Includes round guest tables and 2 food tables with linen, luxury acrylic chairs, table and chair setup, Bluetooth speaker system, microphone, free Wi-Fi, uplights, color lighting, a backdrop (circle arch with themed fabric, or hexagon), and a cash bar with bartender. Bring your own food or use their preferred caterer, so the $450 food line could still apply. The invoice shows a 9.69% tax rate but $0 tax, so confirm whether tax will be added. Does not allow BYOB. Parking is metered street parking on Lumiere Place Blvd or paid lots (801 N. 1st St and 699 N. 2nd St, $7 and up). The invoice does not say which date it covers: confirm it is Fri Jan 29, 2027 and that the 6 hours can run 5:00 to 11:00 PM (setup at 6:00 PM, out by 11:00 PM). To ask: tax; refundable security deposit amount; table size and linen color; whether the cash bar can be skipped or an exception made for guest-brought alcohol. Source: Luxury Events Venue invoice (Platinum Package) and luxuryeventsvenue.com, checked 2026-12-29.'
         },
         {
           id: 'vn_hgferguson', name: 'HG Events, Ferguson', status: 'Researching',

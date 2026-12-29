@@ -277,6 +277,13 @@
     const r3 = App.defaults(); r3.seedRev = 3; const oi = r3.venues.find((v) => v.id === 'vn_infinite'); oi.rental = null; oi.notes = 'Details above are for the Camden Room (old)';
     localStorage.setItem(App.STORAGE_KEY, JSON.stringify(r3)); eq('rev-3 Infinite entry gains pricing', App.load().venues.find((v) => v.id === 'vn_infinite').rental, 2071.26);
     oi.notes = 'my own notes'; localStorage.setItem(App.STORAGE_KEY, JSON.stringify(r3)); eq('edited Infinite entry is not overwritten', App.load().venues.find((v) => v.id === 'vn_infinite').notes, 'my own notes');
+    eq('Luxury Events Platinum package is $1,150', C.venueScore(lx).tot.total, 1150);
+    ok('Luxury Events seats 80 and still fails capacity and BYOB', lx.capacity === 80 && C.venueScore(lx).fails.includes('Capacity of 90+') && C.venueScore(lx).fails.includes('BYOB permitted'));
+    ok('no personal invoice details in the shared starting data', !/Strickland|charter\.net|106287/.test(JSON.stringify(App.defaults())));
+    const r5 = App.defaults(); r5.seedRev = 5; const ol = r5.venues.find((v) => v.id === 'vn_luxury'); ol.rental = null; ol.capacity = 85; ol.notes = 'Does not allow BYOB, so it fails (old)';
+    localStorage.setItem(App.STORAGE_KEY, JSON.stringify(r5)); eq('rev-5 Luxury entry gains the invoice price', App.load().venues.find((v) => v.id === 'vn_luxury').rental, 1150);
+    ol.notes = 'my own notes'; localStorage.setItem(App.STORAGE_KEY, JSON.stringify(r5)); eq('edited Luxury entry is not overwritten', App.load().venues.find((v) => v.id === 'vn_luxury').notes, 'my own notes');
+    App.save();
     eq('HG Events Ferguson package is $2,500', C.venueScore(hg).tot.total, 2500);
     ok('HG Events keeps unpublished facts unknown', hg.capacity === null && hg.byob === 'unknown' && hg.available === 'unknown');
     // migration: a saved rev-2 planner (two venues) gets the three new venues without losing anything
