@@ -156,7 +156,7 @@
         ['MC or event host', 'Outstanding', '', '2027-01-15', '']
       ].map(([item, status, owner, deadline, notes]) => ({ id: u('r'), item, status, owner, deadline, cost: null, notes })),
 
-      seedRev: 6,
+      seedRev: 7,
       venueSearch: { city: 'St. Louis, MO' },
       // Verified from each venue's own website on 2026-12-28. Anything not published is left Unknown/blank.
       venues: [
@@ -174,12 +174,13 @@
         {
           id: 'vn_showroom', name: 'The Showroom Event Center', status: 'Researching',
           address: '8348 Olive Blvd, St. Louis, MO 63132', website: 'https://www.theshowroomeventcenter.com/',
-          contact: 'Venue inquiries: Damon Patterson, 314-359-7013, dpatterson@theshowroomeventcenter.com. Vendors and d\u00e9cor: info@theshowroomeventcenter.com, 314-475-5700',
-          rental: null, deposit: null, depositRefundable: 'unknown', cleaning: null, securityFee: null, otherFees: null,
-          capacity: null, available: 'unknown', accessWindow: 'unknown', roundTables: 'unknown', tableCount: null, tableDiameter: null, chairs: 'unknown',
+          contact: 'Venue inquiries: Damon Patterson, 314-359-7013, dpatterson@theshowroomeventcenter.com (quote issued under Gateway Linens Party Rentals, gwl@gatewaylinenspartyrentals.com). Vendors and d\u00e9cor: info@theshowroomeventcenter.com, 314-475-5700',
+          rental: 1200, deposit: null, depositRefundable: 'no', cleaning: null, securityFee: null, otherFees: 186.26,
+          capacity: 75, available: 'yes', accessWindow: 'unknown', roundTables: 'yes', tableCount: 8, tableDiameter: null, chairs: 'yes',
           byob: 'unknown', catering: 'unknown', kitchen: 'unknown', fridge: 'unknown', parking: 'unknown', accessible: 'unknown',
-          restrictions: '', alcoholReq: 'Not published.',
-          notes: 'The website publishes no prices, capacity or policies. Packages listed: Basic Room (venue, tables and chairs), Silver (two rooms, upgraded chairs and linens, choice of centerpieces), Gold (all rooms, enhanced d\u00e9cor), Platinum and Custom. Offers in-house d\u00e9cor, event planning and catering. Source: theshowroomeventcenter.com, checked 2026-12-28. To ask: price for the Basic Room Package on Fri Jan 29, 2027, 6 to 11 PM; capacity (need about 90 to 100); table shapes and sizes; BYOB; outside food; deposit; setup access at 6 PM.'
+          restrictions: 'No smoking. A credit card on file is mandatory, and a minimum $150 fee applies for damaged or missing props. Credit card payments carry a processing fee. The venue can end service early for misuse or unruly behavior, and you provide crowd control. Cancellation: initial payments are non-refundable, and within 14 days of the event the fee is 75% of the contract total.',
+          alcoholReq: 'Not stated. The quote includes a $250 cash bar add-on. Ask whether guest-brought alcohol (BYOB) is allowed and whether the cash bar is required.',
+          notes: 'QUOTE EXPIRES Dec 30, 2026 at 2:00 PM CST if not signed. Written quote for Fri Jan 29, 2027, birthday for 75 people. Basic Package for 75 guests or below, $1,200: 8 round tables, 2 rectangular tables, white folding chairs, black polyester tablecloths, speaker and microphone, WiFi, 5 hours. Cash bar add-on $250. Subtotal $1,450, discount -$120, tax $56.26, TOTAL $1,386.26 (entered here as $1,200 rental plus $186.26 for the cash bar, discount and tax). Payment: 50% non-refundable deposit of $693.13 due on signature and the final $693.13 due Jan 9, 2027 (20 days before the event). That one total is almost your whole $1,390 budget. IMPORTANT: the quote lists the event as 4:00 PM to 10:00 PM, but your plan is setup at 6:00 PM, party 7:00 to 10:00 PM, out by 11:00 PM. Ask them to correct the time window before you sign. Round table diameter and linen fit are not stated, and the quote uses black polyester tablecloths, so ask about Janice\u2019s linens. Other add-ons are available at extra cost: extra rooms, VIP suite, upgraded chairs, photo booth or 360, fog and spark machines, catering, silverware, real plates, napkins, food prep station, uplighting, stage and more. Whether outside food is allowed is not stated. Source: written quote from Gateway Linens Party Rentals / The Showroom Event Center, dated 2026-12-29, plus theshowroomeventcenter.com. To ask: correct the event time to 6:00 to 11:00 PM; whether BYOB and outside food are allowed; whether the cash bar is optional; table size; whether the date is held while you decide.'
         },
         {
           id: 'vn_luxury', name: 'Luxury Events Venue (Laclede\u2019s Landing)', status: 'Researching',

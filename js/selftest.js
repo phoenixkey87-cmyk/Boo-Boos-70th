@@ -280,7 +280,7 @@
     eq('Luxury Events Platinum package is $1,150', C.venueScore(lx).tot.total, 1150);
     ok('Luxury Events seats 80 and still fails capacity and BYOB', lx.capacity === 80 && C.venueScore(lx).fails.includes('Capacity of 90+') && C.venueScore(lx).fails.includes('BYOB permitted'));
     const emails = (JSON.stringify(App.defaults()).match(/[\w.+-]+@[\w-]+\.[a-z]{2,}/gi) || []).map((e) => e.toLowerCase());
-    ok('starting data contains only business contact emails', emails.every((e) => ['luxury.events.cateringllc@gmail.com', 'info@hgeventsstl.com', 'events@grandvenuesstl.com', 'dpatterson@theshowroomeventcenter.com', 'info@theshowroomeventcenter.com', 'sales@infiniteocc.com'].includes(e)), emails.join(', '));
+    ok('starting data contains only business contact emails', emails.every((e) => ['luxury.events.cateringllc@gmail.com', 'info@hgeventsstl.com', 'events@grandvenuesstl.com', 'dpatterson@theshowroomeventcenter.com', 'info@theshowroomeventcenter.com', 'gwl@gatewaylinenspartyrentals.com', 'sales@infiniteocc.com'].includes(e)), emails.join(', '));
     const r5 = App.defaults(); r5.seedRev = 5; const ol = r5.venues.find((v) => v.id === 'vn_luxury'); ol.rental = null; ol.capacity = 85; ol.notes = 'Does not allow BYOB, so it fails (old)';
     localStorage.setItem(App.STORAGE_KEY, JSON.stringify(r5)); eq('rev-5 Luxury entry gains the invoice price', App.load().venues.find((v) => v.id === 'vn_luxury').rental, 1150);
     ol.notes = 'my own notes'; localStorage.setItem(App.STORAGE_KEY, JSON.stringify(r5)); eq('edited Luxury entry is not overwritten', App.load().venues.find((v) => v.id === 'vn_luxury').notes, 'my own notes');
@@ -299,7 +299,15 @@
     eq('Grand Loft rental is $775', gl.rental, 775);
     eq('Grand Loft total cost excludes unknown deposit', C.venueScore(gl).tot.total, 775);
     ok('Grand Loft BYOB and catering stay unknown', gl.byob === 'unknown' && gl.catering === 'unknown' && gl.available === 'unknown');
-    ok('Showroom has no invented price or capacity', sr.rental === null && sr.capacity === null);
+    near('Showroom quote total is $1,386.26', C.venueScore(sr).tot.total, 1386.26);
+    ok('Showroom quote: 75 capacity, 8 round tables, date quoted', sr.capacity === 75 && sr.tableCount === 8 && sr.available === 'yes');
+    const phones = (JSON.stringify(App.defaults()).match(/\(?\d{3}\)?[\s.-]?\d{3}[.-]\d{4}/g) || []).map((x) => x.replace(/\D/g, ''));
+    const bizPhones = ['3144176480', '3143597013', '3144755700', '3149040372', '3143331536', '3149432109', '3143951407', '3149423212'];
+    ok('starting data contains only business phone numbers', phones.every((x) => bizPhones.includes(x)), phones.join(', '));
+    const r6 = App.defaults(); r6.seedRev = 6; const os = r6.venues.find((v) => v.id === 'vn_showroom'); os.rental = null; os.capacity = null; os.notes = 'The website publishes no prices (old)'; os.status = 'Tour scheduled';
+    localStorage.setItem(App.STORAGE_KEY, JSON.stringify(r6)); const m7 = App.load().venues.find((v) => v.id === 'vn_showroom'); ok('rev-6 Showroom entry gains the quote and keeps your status', m7.rental === 1200 && m7.otherFees === 186.26 && m7.status === 'Tour scheduled');
+    os.notes = 'my own notes'; localStorage.setItem(App.STORAGE_KEY, JSON.stringify(r6)); eq('edited Showroom entry is not overwritten', App.load().venues.find((v) => v.id === 'vn_showroom').notes, 'my own notes');
+    App.save();
     ok('Grand Loft is not rated as meeting all requirements', !C.venueScore(gl).meetsAll && C.venueScore(gl).unknown.length > 0);
     ok('Grand Loft scores above Showroom', C.venueScore(gl).total > C.venueScore(sr).total);
     App.state.venues = [];

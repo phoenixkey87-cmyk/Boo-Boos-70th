@@ -124,6 +124,14 @@
       }
       s.seedRev = 6;
     }
+    // Rev 7: The Showroom written quote. Only replaces the entry if you have not edited it yourself (status changes are kept).
+    if (s.seedRev < 7) {
+      const cur = s.venues.find((x) => x.id === 'vn_showroom'), fresh = d.venues.find((x) => x.id === 'vn_showroom');
+      if (cur && fresh && cur.rental === null && String(cur.notes).startsWith('The website publishes no prices')) {
+        ['contact', 'rental', 'depositRefundable', 'otherFees', 'capacity', 'available', 'roundTables', 'tableCount', 'chairs', 'restrictions', 'alcoholReq', 'notes'].forEach((k) => { cur[k] = fresh[k]; });
+      }
+      s.seedRev = 7;
+    }
     s.version = 1;
     return s;
   };
