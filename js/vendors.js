@@ -56,7 +56,7 @@
       { h: '', cls: 'act', cell: (r) => `<button class="btn sm ghost" data-action="editReady" data-id="${r.id}">Edit</button> <button class="btn sm danger-o" data-action="delReady" data-id="${r.id}" aria-label="Delete ${E(r.item)}">Delete</button>` }
     ];
     return `${App.sectionHead('Vendors &amp; responsibilities', 'Who is doing what, what is already on hand, and what is still outstanding.',
-      `<button class="btn gold" data-action="addVendor">+ Add assignment</button><button class="btn ghost" data-action="addReady">+ Add item</button>`)}
+      `<button class="btn gold" data-action="addVendor">+ Add assignment</button><button class="btn ghost" data-action="addReady">+ Add item</button><button class="btn ghost" data-action="printVendors">Print / Save as PDF</button>`)}
     ${App.peopleDatalist()}
     <div class="strip"><div class="strip-item"><b>${s.vendors.length}</b><span>Assignments</span></div><div class="strip-item"><b>${count('Confirmed')}</b><span>Confirmed</span></div><div class="strip-item"><b>${count('Awaiting confirmation') + count('Not asked')}</b><span>Awaiting / not asked</span></div><div class="strip-item"><b>${count('Declined')}</b><span>Declined</span></div><div class="strip-item"><b>${out.length}</b><span>Items outstanding</span></div><div class="strip-item"><b>${avail.length}</b><span>Items available</span></div></div>
     <div class="filters card">${App.uinp('vendors.q', 'Search people and items\u2026', { label: 'Search' })}${App.usel('vendors.conf', [['', 'All confirmation statuses']].concat(CONF.map((c) => [c, c])), 'Filter by confirmation')}</div>
@@ -71,6 +71,17 @@
   App.actions.addReady = () => App.openForm({ title: 'Add item', coll: 'readiness', prefix: 'r', fields: rFields(), wide: true, defaults: { item: '', status: 'Outstanding', owner: '', deadline: '', cost: null, notes: '' } });
   App.actions.editReady = (el) => App.openForm({ title: 'Edit item', coll: 'readiness', id: el.dataset.id, fields: rFields(), wide: true });
   App.actions.delReady = (el) => { const r = App.findItem('readiness', el.dataset.id); if (r && App.confirm(`Delete "${r.item}"?`)) { App.removeItem('readiness', r.id); App.commitNow(); } };
+
+  App.printers.vendors = () => {
+    const s = App.state;
+    const v = s.vendors.map((x) => [E(x.person), E(x.role), E(x.contact), E(x.confirmation), E(x.costStatus) + (App.isBlank(x.cost) ? '' : ' ' + M(x.cost)), E(x.arrival ? App.fmtTime(x.arrival) : ''), E(x.deadline ? App.fmtDate(x.deadline, 'short') : ''), E(x.notes)]);
+    const r = (list) => list.map((x) => [E(x.item), E(x.status), E(x.owner), E(x.deadline ? App.fmtDate(x.deadline, 'short') : ''), App.isBlank(x.cost) ? '' : M(x.cost), E(x.notes)]);
+    const out = s.readiness.filter((x) => x.status !== 'Available' && x.status !== 'Done'), av = s.readiness.filter((x) => x.status === 'Available' || x.status === 'Done');
+    return '<h2>Assignments &amp; vendors</h2>' + App.printTable(['Person / vendor', 'Responsibility', 'Contact', 'Confirmation', 'Cost', 'Arrival', 'Deadline', 'Notes'], v) +
+      '<h2>Outstanding items</h2>' + App.printTable(['Item', 'Status', 'Assigned to', 'Deadline', 'Est. cost', 'Notes'], r(out)) +
+      '<h2>Already available</h2>' + App.printTable(['Item', 'Status', 'Assigned to', 'Deadline', 'Est. cost', 'Notes'], r(av));
+  };
+  App.actions.printVendors = () => App.print('Vendors & responsibilities', App.printers.vendors());
 
   App.registerSection('vendors', 'Vendors & roles', 'Planning', { render }, () => {
     const n = App.state.readiness.filter((r) => r.status === 'Outstanding' || r.status === 'In progress').length;

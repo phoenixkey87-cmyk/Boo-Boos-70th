@@ -74,7 +74,7 @@
       <tbody>${rows.map((r) => `<tr><th class="sticky" scope="row">${r[0]}</th>${scored.map((x) => `<td>${r[1](x)}</td>`).join('')}</tr>`).join('')}
       <tr><th class="sticky" scope="row">Actions</th>${scored.map((x) => `<td class="v-actions"><button class="btn sm ghost" data-action="editVenue" data-id="${x.v.id}">Edit</button> <button class="btn sm ghost" data-action="useVenue" data-id="${x.v.id}">Use as event venue</button> <button class="btn sm ghost" data-action="venueToBudget" data-id="${x.v.id}">Apply cost to budget</button> <button class="btn sm danger-o" data-action="delVenue" data-id="${x.v.id}" aria-label="Delete ${E(x.v.name)}">Delete</button></td>`).join('')}</tr></tbody></table></div>`
       : '<div class="empty">No venues entered yet. Use the search links above to find options, then add only venues you have verified.</div>';
-    return `${App.sectionHead('Venue comparison', 'Compare affordable options and score them on cost, fit and amenities. Venue details come from each venue\u2019s own website. Anything not published is left as Unknown or blank.', '<button class="btn gold" data-action="addVenue">+ Add venue</button>')}
+    return `${App.sectionHead('Venue comparison', 'Compare affordable options and score them on cost, fit and amenities. Venue details come from each venue\u2019s own website. Anything not published is left as Unknown or blank.', '<button class="btn gold" data-action="addVenue">+ Add venue</button><button class="btn ghost" data-action="printVenues">Print / Save as PDF</button>')}
     <section class="card"><h3>What the venue must have</h3>
       <ul class="req">
         <li>Capacity of about <b>${App.pinp('settings.venueMinCap', s.settings.venueMinCap, { type: 'number', cls: 'tiny', min: 0, label: 'Minimum capacity' })}</b> to ${App.pinp('settings.venueMaxCap', s.settings.venueMaxCap, { type: 'number', cls: 'tiny', min: 0, label: 'Target maximum capacity' })} people (the guest list is ${C.guests().heads})</li>
@@ -113,6 +113,35 @@
     row.estimated = C.venueTotal(v).total; row.vendor = v.name;
     App.commitNow(); App.toast(`Venue budget estimate set to ${M(row.estimated)}.`);
   };
+
+  const tri3 = (x) => (x === 'yes' ? 'Yes' : x === 'no' ? 'No' : 'Unknown');
+  App.printers.venues = () => {
+    const s = App.state, min = s.settings.venueMinCap, max = s.settings.venueMaxCap;
+    const scored = s.venues.map((v) => ({ v, sc: C.venueScore(v) })).sort((a, b) => b.sc.total - a.sc.total);
+    if (!scored.length) return '<p>No venues have been entered.</p>';
+    const m = (n) => (App.isBlank(n) ? '\u2014' : M(n));
+    const t = (x) => E(x || '') || '\u2014';
+    const rows = [
+      ['Score (0\u2013100)', (x) => `<b>${x.sc.total}</b><br><small>Afford ${x.sc.afford}/35 \u2022 Fit ${x.sc.compat}/40 \u2022 Amenities ${x.sc.amen}/25</small>`],
+      ['Booking status', (x) => E(x.v.status)],
+      ['Requirements', (x) => (x.sc.meetsAll ? 'Meets all' : (x.sc.fails.length ? `<b>Fails:</b> ${E(x.sc.fails.join(', '))}. ` : '') + (x.sc.unknown.length ? `Unconfirmed: ${E(x.sc.unknown.join(', '))}` : ''))],
+      ['Total rental cost', (x) => `<b>${M(x.sc.tot.total)}</b>`], ['Cash due upfront', (x) => M(x.sc.tot.upfront)],
+      ['Rental price', (x) => m(x.v.rental)], ['Security deposit', (x) => m(x.v.deposit)], ['Deposit refundable', (x) => tri3(x.v.depositRefundable)],
+      ['Cleaning fee', (x) => m(x.v.cleaning)], ['Security fee', (x) => m(x.v.securityFee)], ['Permit / insurance / other', (x) => m(x.v.otherFees)],
+      ['Maximum capacity', (x) => (App.isBlank(x.v.capacity) ? '\u2014' : String(x.v.capacity))],
+      ['Available Jan 29, 2027', (x) => tri3(x.v.available)], ['Access 6 PM\u201311 PM', (x) => tri3(x.v.accessWindow)],
+      ['Round tables', (x) => tri3(x.v.roundTables)],
+      ['Tables (number \u00d7 diameter)', (x) => (App.isBlank(x.v.tableCount) && App.isBlank(x.v.tableDiameter) ? '\u2014' : `${App.isBlank(x.v.tableCount) ? '?' : x.v.tableCount} \u00d7 ${App.isBlank(x.v.tableDiameter) ? '?' : x.v.tableDiameter + '"'}`)],
+      ['Chairs included', (x) => tri3(x.v.chairs)], ['BYOB permitted', (x) => tri3(x.v.byob)], ['Outside food / catering', (x) => tri3(x.v.catering)],
+      ['Kitchen', (x) => tri3(x.v.kitchen)], ['Refrigerator', (x) => tri3(x.v.fridge)], ['Parking', (x) => tri3(x.v.parking)], ['Accessible', (x) => tri3(x.v.accessible)],
+      ['Address', (x) => t(x.v.address)], ['Contact', (x) => t(x.v.contact)], ['Website', (x) => t(x.v.website)]
+    ];
+    const head = `<tr><th></th>${scored.map((x) => `<th>${E(x.v.name)}</th>`).join('')}</tr>`;
+    const body = rows.map((r) => `<tr><th>${E(r[0])}</th>${scored.map((x) => `<td>${r[1](x)}</td>`).join('')}</tr>`).join('');
+    const notes = scored.map((x) => `<h3>${E(x.v.name)}</h3><div class="print-notes">${x.v.restrictions ? `<p><b>Restrictions:</b> ${E(x.v.restrictions)}</p>` : ''}${x.v.alcoholReq ? `<p><b>Alcohol / insurance:</b> ${E(x.v.alcoholReq)}</p>` : ''}${x.v.notes ? `<p><b>Notes:</b> ${E(x.v.notes)}</p>` : ''}</div>`).join('');
+    return `<p><b>Must have:</b> capacity ${min}\u2013${max}; access 6:00 PM to 11:00 PM on Friday, January 29, 2027; outside food and BYOB; round tables that fit the linens. The score is a planning aid: affordability 35, fit 40, amenities 25. Unknown answers earn partial credit.</p><table class="print-table"><thead>${head}</thead><tbody>${body}</tbody></table><h2>Notes by venue</h2>${notes}`;
+  };
+  App.actions.printVenues = () => App.print('Venue comparison', App.printers.venues(), 'wide');
 
   App.registerSection('venues', 'Venue comparison', 'Planning', { render }, () => {
     const v = C.venueStatus();

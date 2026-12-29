@@ -470,15 +470,15 @@
   App.downloadCSV = (name, rows) => App.download(name, '\ufeff' + App.toCSV(rows), 'text/csv;charset=utf-8');
   App.stamp = () => App.today();
 
-  App.print = (title, bodyHTML) => {
+  App.print = (title, bodyHTML, cls) => {
     let area = document.getElementById('printArea');
     if (!area) { area = document.createElement('div'); area.id = 'printArea'; document.body.appendChild(area); }
     const e = App.state.event;
-    area.innerHTML = `<div class="print-doc"><h1>${App.esc(title)}</h1><p class="print-sub">${App.esc(e.honoree)}\u2019s ${App.esc(e.occasion)} \u2022 ${App.esc(App.fmtDate(e.date, 'long'))} \u2022 Printed ${App.esc(App.fmtDate(App.today()))}</p>${bodyHTML}</div>`;
-    document.body.classList.add('printing');
-    const done = () => { document.body.classList.remove('printing'); window.removeEventListener('afterprint', done); };
+    area.innerHTML = `<div class="print-doc ${cls || ''}"><h1>${App.esc(title)}</h1><p class="print-sub">${App.esc(e.honoree)}\u2019s ${App.esc(e.occasion)} \u2022 ${App.esc(App.fmtDate(e.date, 'long'))} \u2022 Printed ${App.esc(App.fmtDate(App.today()))}</p>${bodyHTML}</div>`;
+    document.body.classList.add('printing'); document.documentElement.classList.add('printing');
+    const done = () => { document.body.classList.remove('printing'); document.documentElement.classList.remove('printing'); window.removeEventListener('afterprint', done); };
     window.addEventListener('afterprint', done);
-    setTimeout(() => { window.print(); setTimeout(done, 1000); }, 50);
+    setTimeout(() => { window.print(); setTimeout(done, 30000); }, 50);
   };
   App.printTable = (headers, rows) => `<table class="print-table"><thead><tr>${headers.map((h) => `<th>${App.esc(h)}</th>`).join('')}</tr></thead><tbody>${rows.map((r) => `<tr>${r.map((c) => `<td>${c == null ? '' : c}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
 
@@ -626,4 +626,15 @@
     document.dispatchEvent(new Event('app-ready'));
   };
   App.actions.toggleNav = () => document.body.classList.toggle('nav-open');
+
+  /* Print / Save as PDF: every page can be printed. Pages with a purpose-built printout use it;
+     all others print the page itself in a clean, light layout (the print-page styles). */
+  const PRINT_ACTIONS = { guests: 'printGuests', budget: 'printBudget', tasks: 'printTasks', timeline: 'printTimeline', seating: 'printSeating', venues: 'printVenues', vendors: 'printVendors', supplies: 'printSupplies', food: 'printFood', banner: 'printBanner' };
+  App.actions.printPage = () => {
+    const a = PRINT_ACTIONS[App.current];
+    if (a && App.actions[a]) App.actions[a](); else window.print();
+  };
+  // Any print route (this button, Ctrl+P, the browser menu) gets the clean layout.
+  window.addEventListener('beforeprint', () => { if (!document.body.classList.contains('printing')) { document.body.classList.add('print-page'); document.documentElement.classList.add('print-page'); } });
+  window.addEventListener('afterprint', () => { document.body.classList.remove('print-page'); document.documentElement.classList.remove('print-page'); });
 })();

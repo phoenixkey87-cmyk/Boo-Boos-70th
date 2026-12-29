@@ -76,7 +76,8 @@ You can also move the planner to another computer by copying the folder, then re
 ## Exports and printing
 
 - CSV: guests, expenses (with contributions) and tasks. They open in Excel, Numbers and Google Sheets.
-- Print: timeline, setup and cleanup checklists, guest list, budget, task list, seating chart, supplies, food plan. Print pages use a light, ink-saving layout. Choose "Save as PDF" in the print dialog to make a PDF.
+- **Print / PDF on every page.** The **Print / PDF** button in the top bar prints whichever page you are on, and anyone who opens the app can use it. Choose "Save as PDF" as the printer to make a PDF. The Venue comparison prints sideways on one wide table; the Banner page prints a one-page preview (use Download PDF or PNG there for the print file). Ctrl+P (Cmd+P) and the browser's own print menu give the same clean, light, ink-saving layout instead of the dark screen.
+- Pages with their own printout: guest list, budget, tasks, timeline and checklists, seating, venues, vendors, supplies and food.
 
 ## Private view and guest view
 

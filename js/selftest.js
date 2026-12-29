@@ -506,7 +506,16 @@
     eq('guest CSV header', gr[0][1], 'Name');
     const er = App.csvExpenseRows(); ok('expense CSV includes total 1390', er.some((r) => r[0] === 'TOTAL' && r[1] === 1390));
     ok('expense CSV includes contributions', er.some((r) => r[0] === 'Charmaine' && r[3] === 500));
-    ['timeline', 'guests', 'budget', 'tasks', 'seating', 'stations'].forEach((k) => ok('print builder: ' + k, typeof App.printers[k] === 'function' && App.printers[k]().length > 50));
+    ['timeline', 'guests', 'budget', 'tasks', 'seating', 'stations', 'venues', 'vendors'].forEach((k) => ok('print builder: ' + k, typeof App.printers[k] === 'function' && App.printers[k]().length > 50));
+    const vp = App.printers.venues();
+    ok('venue print lists every venue, its score and cost', App.state.venues.every((v) => vp.includes(v.name.replace(/&/g, '&amp;'))) && /Score/.test(vp) && /Total rental cost/.test(vp) && /Notes by venue/.test(vp));
+    ok('venue print has the Showroom quote total', /\,386\.26/.test(vp));
+    ok('vendor print has assignments and outstanding items', /Janice/.test(App.printers.vendors()) && /Outstanding items/.test(App.printers.vendors()));
+    await go('venues'); ok('venue page has a Print / Save as PDF button', !!$('[data-action=printVenues]'));
+    await go('vendors'); ok('vendor page has a Print / Save as PDF button', !!$('[data-action=printVendors]'));
+    let pr = 0; const op2 = window.print; window.print = () => { pr++; };
+    App.actions.printVenues(); await tick(120); ok('venue print opens the wide print layout', pr === 1 && !!document.querySelector('#printArea .print-doc.wide') && /Venue comparison/.test(document.getElementById('printArea').textContent)); document.body.classList.remove('printing');
+    App.actions.printVendors(); await tick(120); ok('vendor print uses the normal layout', pr === 2 && !document.querySelector('#printArea .print-doc.wide')); document.body.classList.remove('printing'); window.print = op2;
     ok('guest print lists everyone', (App.printers.guests().match(/<tr>/g) || []).length >= 75);
     let printed = null; const op = window.print; window.print = () => { printed = true; };
     App.actions.printTimeline(); await tick(120);
@@ -621,6 +630,27 @@
     const n0 = App.state.banner.texts.length; click($('[data-action=bannerAddText]')); await tick(); eq('add banner text', App.state.banner.texts.length, n0 + 1);
     say(true); click($('[data-action=bannerDelText]')); await tick(); eq('delete banner text', App.state.banner.texts.length, n0); say(true);
     App.bannerPhotoData = null;
+  });
+
+  await run('every page can be printed', async () => {
+    await reset();
+    ok('top bar has a Print / PDF button', !!$('.topbar [data-action=printPage]') && !!App.actions.printPage);
+    let calls = 0; const op = window.print; window.print = () => { calls++; };
+    const bad = [];
+    for (const id of App.nav.map((n) => n.id)) {
+      await go(id); const before = calls;
+      try { App.actions.printPage(); await tick(150); } catch (e) { bad.push(id + ': ' + e.message); }
+      if (calls !== before + 1) bad.push(id + ' did not open the print dialog');
+      document.body.classList.remove('printing', 'print-page'); document.documentElement.classList.remove('printing', 'print-page');
+    }
+    ok('Print / PDF works on all 14 pages', bad.length === 0, bad.join('; '));
+    // pages with their own printout use it; the rest print the page itself
+    await go('venues'); App.actions.printPage(); await tick(150); ok('venues uses the wide comparison printout', !!document.querySelector('#printArea .print-doc.wide')); document.body.classList.remove('printing');
+    await go('dashboard'); App.actions.printPage(); await tick(50); ok('dashboard prints the page itself (no separate print document)', !document.body.classList.contains('printing')); document.body.classList.remove('print-page');
+    await go('banner'); App.actions.printPage(); await tick(400); ok('banner prints a preview image', !!document.querySelector('#printArea img') && /Banner preview/.test(document.getElementById('printArea').textContent)); document.body.classList.remove('printing');
+    // Ctrl+P / browser menu path
+    window.dispatchEvent(new Event('beforeprint')); ok('browser print gets the clean layout and a white page', document.body.classList.contains('print-page') && document.documentElement.classList.contains('print-page')); window.dispatchEvent(new Event('afterprint')); ok('clean layout is removed afterwards', !document.body.classList.contains('print-page') && !document.documentElement.classList.contains('print-page'));
+    window.print = op;
   });
 
   await run('responsive layout rules exist', async () => {

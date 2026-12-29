@@ -396,6 +396,15 @@
   };
   App.bannerExport = { skipFontWait: () => { fontsReady = true; }, buildPDF, crc32, pngWithDpi, renderExport, drawBanner, photoGeom };
 
+  // Print a one-page preview of the banner (not the print file: use Download PDF / PNG for the printer).
+  App.actions.printBanner = async () => {
+    await ensureFonts(); await ensureImage();
+    const { W, H } = dims(), ppi = 12, cv = document.createElement('canvas');
+    cv.width = Math.round(W * ppi); cv.height = Math.round(H * ppi);
+    drawBanner(cv.getContext('2d'), ppi, false);
+    App.print('Banner preview', `<p>Preview of the ${B().widthIn} \u00d7 ${B().heightIn} inch banner, scaled to fit one page. To send it to a printer, use Download PDF or Download PNG on the Banner designer page.</p><img alt="Banner preview" src="${cv.toDataURL('image/png')}" style="display:block;margin:0 auto;max-height:215mm;max-width:100%;border:1px solid #999">`);
+  };
+
   function after() {
     preview();
     ensureImage().then(preview);
