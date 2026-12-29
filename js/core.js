@@ -110,6 +110,12 @@
       }
       s.seedRev = 4;
     }
+    // Rev 5: add the banner print shop to the vendor list (never edits or removes your own entries).
+    if (s.seedRev < 5) {
+      const v = d.vendors.find((x) => x.id === 'v_dtfprint');
+      if (v && !s.vendors.some((x) => x.id === 'v_dtfprint')) s.vendors.push(v);
+      s.seedRev = 5;
+    }
     s.version = 1;
     return s;
   };

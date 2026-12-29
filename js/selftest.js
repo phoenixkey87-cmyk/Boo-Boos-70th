@@ -213,6 +213,13 @@
     ok('planner role', v.some((x) => x.person === 'Event planner'));
     ok('Guests BYOB', v.some((x) => x.person === 'Guests' && /BYOB/.test(x.role)));
     eq('4 services have unconfirmed cost', C.unconfirmedServices().length, 4);
+    const dtf = v.find((x) => x.id === 'v_dtfprint');
+    ok('banner printer listed with its published 36x72 price', dtf && dtf.cost === 68.17 && dtf.costStatus === 'Quoted' && dtf.confirmation === 'Not asked');
+    const r4 = App.defaults(); r4.seedRev = 4; r4.vendors = r4.vendors.filter((x) => x.id !== 'v_dtfprint'); r4.vendors[0].notes = 'kept';
+    localStorage.setItem(App.STORAGE_KEY, JSON.stringify(r4)); const m5 = App.load();
+    ok('rev-4 data gains the banner printer and keeps edits', m5.vendors.some((x) => x.id === 'v_dtfprint') && m5.vendors[0].notes === 'kept');
+    eq('migration does not duplicate the banner printer', App.migrate(JSON.parse(JSON.stringify(m5))).vendors.filter((x) => x.id === 'v_dtfprint').length, 1);
+    App.save();
     const names = App.state.readiness.map((r) => r.item).join('|');
     ['Venue', 'Food', 'Birthday cake', 'portrait banner', 'Banner stand', 'Centerpiece accessories', 'Tableware', 'Ice and nonalcoholic', 'Invitations', 'Setup volunteers', 'Cleanup volunteers', 'Surprise transportation', 'MC or event host'].forEach((n) => ok('outstanding item: ' + n, names.includes(n)));
     eq('2 available items', App.state.readiness.filter((r) => r.status === 'Available').length, 2);

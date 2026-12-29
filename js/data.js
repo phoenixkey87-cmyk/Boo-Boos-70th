@@ -132,7 +132,12 @@
       ].map(([person, role, costStatus, arrival]) => ({
         id: u('v'), person, role, contact: '', confirmation: person === 'Event planner' || person === 'Guests' ? 'Confirmed' : 'Awaiting confirmation',
         cost: null, costStatus, arrival, deadline: '', notes: person === 'Charmaine' ? 'Tracked in the Budget > Contributions list.' : ''
-      })),
+      })).concat([{
+        id: 'v_dtfprint', person: 'DTF Print STL (banner printer option)', role: '3 x 6 ft portrait banner printing',
+        contact: '(314) 942-3212. 450 Howdershell Rd, Florissant, MO. Open Mon-Sat 9 AM-7 PM. https://dtfprintstl.com/',
+        confirmation: 'Not asked', cost: 68.17, costStatus: 'Quoted', arrival: '', deadline: '2027-01-10',
+        notes: 'Published web prices for a 36 in x 72 in banner on 13 oz scrim vinyl with standard hems and grommets at no extra charge: $68.17 for 3-5 business days (shipped rolled, or pick up in Florissant), or $82.17 same day (store pickup only). Same-day banners cannot exceed 52 in on one side, and 36 in qualifies. Tax and shipping are not included. This is a printed vinyl banner, not fabric. Prices come from the product pages, not a written quote. Their 33 x 81 in retractable banner with stand is $150 ($170 same day), a different size from your 36 x 72 in design. Not checked: stand options for 36 x 72, accepted file types and resolution for banners (the 300 DPI note on their site is for DTF transfers), and bleed. Ask for those before uploading the file from the Banner designer. Source: dtfprintstl.com, checked 2026-12-29.'
+      }]),
       readiness: [
         ['Round table linens (arranged through Janice)', 'Available', 'Janice', '', 'Confirm count, size and pickup.'],
         ['Mirror pieces for centerpieces', 'Available', '', '', 'Confirm how many mirrors are on hand.'],
@@ -151,7 +156,7 @@
         ['MC or event host', 'Outstanding', '', '2027-01-15', '']
       ].map(([item, status, owner, deadline, notes]) => ({ id: u('r'), item, status, owner, deadline, cost: null, notes })),
 
-      seedRev: 4,
+      seedRev: 5,
       venueSearch: { city: 'St. Louis, MO' },
       // Verified from each venue's own website on 2026-12-28. Anything not published is left Unknown/blank.
       venues: [
