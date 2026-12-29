@@ -102,6 +102,14 @@
       });
       s.seedRev = 3;
     }
+    // Rev 4: Infinite Occasions pricing from the PDF. Only replaces the entry if you have not edited it yourself.
+    if (s.seedRev < 4) {
+      const cur = s.venues.find((x) => x.id === 'vn_infinite'), fresh = d.venues.find((x) => x.id === 'vn_infinite');
+      if (cur && fresh && cur.rental === null && String(cur.notes).startsWith('Details above are for the Camden Room')) {
+        ['contact', 'rental', 'deposit', 'depositRefundable', 'restrictions', 'alcoholReq', 'notes'].forEach((k) => { cur[k] = fresh[k]; });
+      }
+      s.seedRev = 4;
+    }
     s.version = 1;
     return s;
   };

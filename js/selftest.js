@@ -264,7 +264,12 @@
     eq('five researched venues preloaded', App.state.venues.length, 5);
     const lx = App.state.venues.find((v) => /Luxury Events/.test(v.name)), hg = App.state.venues.find((v) => /HG Events/.test(v.name)), io = App.state.venues.find((v) => /Infinite/.test(v.name));
     ok('Luxury Events: no outside alcohol, 85 capacity fails requirements', C.venueScore(lx).fails.includes('BYOB permitted') && C.venueScore(lx).fails.includes('Capacity of 90+'), C.venueScore(lx).fails.join(','));
-    ok('Infinite Occasions: no BYOB, deposit counted as cost', C.venueScore(io).fails.includes('BYOB permitted') && C.venueScore(io).tot.total === 250, JSON.stringify(C.venueScore(io).tot));
+    ok('Infinite Occasions: no BYOB', C.venueScore(io).fails.includes('BYOB permitted'), C.venueScore(io).fails.join(','));
+    near('Infinite Occasions Amber package = 27.99 x 74', C.venueScore(io).tot.total, 27.99 * 74);
+    // a saved rev-3 planner with the old, unpriced Infinite entry gets the PDF pricing; an edited entry is left alone
+    const r3 = App.defaults(); r3.seedRev = 3; const oi = r3.venues.find((v) => v.id === 'vn_infinite'); oi.rental = null; oi.notes = 'Details above are for the Camden Room (old)';
+    localStorage.setItem(App.STORAGE_KEY, JSON.stringify(r3)); eq('rev-3 Infinite entry gains pricing', App.load().venues.find((v) => v.id === 'vn_infinite').rental, 2071.26);
+    oi.notes = 'my own notes'; localStorage.setItem(App.STORAGE_KEY, JSON.stringify(r3)); eq('edited Infinite entry is not overwritten', App.load().venues.find((v) => v.id === 'vn_infinite').notes, 'my own notes');
     eq('HG Events Ferguson package is $2,500', C.venueScore(hg).tot.total, 2500);
     ok('HG Events keeps unpublished facts unknown', hg.capacity === null && hg.byob === 'unknown' && hg.available === 'unknown');
     // migration: a saved rev-2 planner (two venues) gets the three new venues without losing anything

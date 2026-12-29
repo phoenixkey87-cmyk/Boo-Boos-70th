@@ -151,7 +151,7 @@
         ['MC or event host', 'Outstanding', '', '2027-01-15', '']
       ].map(([item, status, owner, deadline, notes]) => ({ id: u('r'), item, status, owner, deadline, cost: null, notes })),
 
-      seedRev: 3,
+      seedRev: 4,
       venueSearch: { city: 'St. Louis, MO' },
       // Verified from each venue's own website on 2026-12-28. Anything not published is left Unknown/blank.
       venues: [
@@ -201,13 +201,13 @@
         {
           id: 'vn_infinite', name: 'Infinite Occasions Banquet and Conference Center (Camden Room)', status: 'Researching',
           address: '3515 N Lindbergh Blvd, Saint Louis, MO 63074', website: 'https://www.infiniteocc.com/',
-          contact: '(314) 395-1407. Office hours Tue\u2013Thu 10:00 AM\u20134:00 PM (Mon, Fri, Sat, Sun listed as closed). Inquiry form on the website.',
-          rental: null, deposit: 250, depositRefundable: 'no', cleaning: null, securityFee: null, otherFees: null,
+          contact: '(314) 395-1407, sales@infiniteocc.com. Office hours Tue\u2013Thu 10:00 AM\u20134:00 PM (Mon, Fri, Sat, Sun listed as closed). Inquiry form on the website.',
+          rental: 2071.26, deposit: null, depositRefundable: 'no', cleaning: null, securityFee: null, otherFees: null,
           capacity: 90, available: 'unknown', accessWindow: 'unknown', roundTables: 'unknown', tableCount: null, tableDiameter: null, chairs: 'unknown',
           byob: 'no', catering: 'yes', kitchen: 'yes', fridge: 'unknown', parking: 'yes', accessible: 'unknown',
-          restrictions: 'Outside food is allowed in the Camden Room only. The Grand Ballroom allows only outside cakes, desserts and treats. Final payments are due within two weeks of the event. Security is required for guests aged 13 to 21.',
-          alcoholReq: 'Outside alcohol is NOT allowed. The venue provides bartending services on request.',
-          notes: 'Details above are for the Camden Room (capacity 90). The Grand Ballroom holds 200. The $250 deposit is described as non-refundable and is counted in the total. The site says its 2023 packages are being updated and to contact sales, so no rental price is published. Rooms come with a full kitchen and onsite parking plus a back lot. Does not allow BYOB. Source: infiniteocc.com (home, gallery FAQs and reserve pages), checked 2026-12-28. To ask: Camden Room rental price for Fri Jan 29, 2027, 6 to 11 PM; whether the deposit is separate from the rental; round tables and linen size; whether any exception exists for guest-brought alcohol.'
+          restrictions: 'Outside food is allowed in the Camden Room only; the Grand Ballroom allows only outside cakes, desserts and treats. Final guest count and entree choices are due 2 weeks before the event and become the minimum guarantee; any increase after that needs approval. The balance is due 2 weeks before the event (cash, certified check or credit card). Cancellation fees may apply based on food, beverage and rental totals, and a larger event may need an additional deposit. Security is required for guests aged 13 to 21. Extra parking is at the rear of the building.',
+          alcoholReq: 'Outside alcohol is NOT allowed. Dinner packages Amber and Pearl offer a cash bar, Emerald includes a 2-hour open house bar, Ruby an open selected house bar and Diamond an open call bar. Bar service is arranged through the venue.',
+          notes: 'Pricing from the "2025 Infinite Packages" PDF you attached (the website says packages are being updated, so confirm 2027 prices). All packages are per person and include food. The listed rental of $2,071.26 is the cheapest dinner package, Amber at $27.99 x 74 guests, and it scales with the guest count. Amber includes 3 hours of room rental, one protein, one starch and a vegetable, salad and rolls, water, tea and lemonade, black linen, napkins, tier-cylinder vases with flameless candles, plates and silverware. Pearl $32.99 (4 hrs, two proteins, two sides, choice of linen color, chargers, cash bar) = $2,441.26 for 74. Emerald $36.99 (4 hrs, 2-hour open house bar) = $2,737.26. Ruby $42.99 = $3,181.26. Diamond $75.99 = $5,623.26. Small bites are extra at $4.00 to $12.99 per person. Tax, gratuity and service charges are not stated. A $250 non-refundable deposit secures the date; the PDF does not say whether it is credited toward the balance, so it is not added to the total here. None of the packages covers a full 6:00 to 11:00 PM window (3 to 4 hours of rental), and extra-hour pricing is not listed. The Camden Room holds 90; the Grand Ballroom holds 200. This price replaces both the venue ($500) and food ($450) budget lines, which together are $950. To ask: price for extra rental hours or a 5-hour booking; whether a room-only rental without catering is offered; whether the $250 deposit is credited; tax and gratuity; any exception for guest-brought alcohol; round table size and linen fit.'
         }
       ],
 
