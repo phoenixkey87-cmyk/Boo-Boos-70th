@@ -279,7 +279,8 @@
     oi.notes = 'my own notes'; localStorage.setItem(App.STORAGE_KEY, JSON.stringify(r3)); eq('edited Infinite entry is not overwritten', App.load().venues.find((v) => v.id === 'vn_infinite').notes, 'my own notes');
     eq('Luxury Events Platinum package is $1,150', C.venueScore(lx).tot.total, 1150);
     ok('Luxury Events seats 80 and still fails capacity and BYOB', lx.capacity === 80 && C.venueScore(lx).fails.includes('Capacity of 90+') && C.venueScore(lx).fails.includes('BYOB permitted'));
-    ok('no personal invoice details in the shared starting data', !/Strickland|charter\.net|106287/.test(JSON.stringify(App.defaults())));
+    const emails = (JSON.stringify(App.defaults()).match(/[\w.+-]+@[\w-]+\.[a-z]{2,}/gi) || []).map((e) => e.toLowerCase());
+    ok('starting data contains only business contact emails', emails.every((e) => ['luxury.events.cateringllc@gmail.com', 'info@hgeventsstl.com', 'events@grandvenuesstl.com', 'dpatterson@theshowroomeventcenter.com', 'info@theshowroomeventcenter.com', 'sales@infiniteocc.com'].includes(e)), emails.join(', '));
     const r5 = App.defaults(); r5.seedRev = 5; const ol = r5.venues.find((v) => v.id === 'vn_luxury'); ol.rental = null; ol.capacity = 85; ol.notes = 'Does not allow BYOB, so it fails (old)';
     localStorage.setItem(App.STORAGE_KEY, JSON.stringify(r5)); eq('rev-5 Luxury entry gains the invoice price', App.load().venues.find((v) => v.id === 'vn_luxury').rental, 1150);
     ol.notes = 'my own notes'; localStorage.setItem(App.STORAGE_KEY, JSON.stringify(r5)); eq('edited Luxury entry is not overwritten', App.load().venues.find((v) => v.id === 'vn_luxury').notes, 'my own notes');
